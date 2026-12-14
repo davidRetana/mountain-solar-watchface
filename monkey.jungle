@@ -2,6 +2,8 @@ project.manifest = manifest.xml
 base.sourcePath = source
 # Keep translations out of the shared resource scan.
 base.resourcePath = resources/drawables;resources/fonts;resources/settings;resources/strings/strings.xml
+fr165.resourcePath = $(fr165.resourcePath);resources/drawables-fr165
+fr165m.resourcePath = $(fr165m.resourcePath);resources/drawables-fr165
 
 # Language-specific strings override the English base resources.
 base.lang.ara = resources/strings/locales/ara.xml

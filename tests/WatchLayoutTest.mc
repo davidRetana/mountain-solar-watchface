@@ -49,7 +49,7 @@ function resizedViewRebuildsLayoutAndCachesFonts(logger) {
     var fonts = new CountingWatchFonts();
     view.provider = provider;
     view.fonts = fonts;
-    var sizes = [260, 240, 280, 416, 454];
+    var sizes = [260, 240, 280, 390, 416, 454];
     for (var i = 0; i < sizes.size(); i += 1) {
         var size = sizes[i];
         var bitmap = Graphics.createBufferedBitmap({
@@ -64,6 +64,12 @@ function resizedViewRebuildsLayoutAndCachesFonts(logger) {
         Test.assert(timeFont != null && dc.getTextWidthInPixels("00:00", timeFont) <= geometry.timeWidth);
         Test.assert(geometry.stepsBar[0] + geometry.stepsBar[2] < size);
         Test.assert(geometry.heartAgeY < size && geometry.dateRadius < size / 2);
+        if (size == 390 && !(dc has :drawScaledBitmap)) {
+            Test.assert(view.locationIcon.getWidth() == geometry.pin[2] &&
+                view.locationIcon.getHeight() == geometry.pin[3]);
+            Test.assert(view.thermometerIcon.getWidth() == geometry.thermometer[2] &&
+                view.thermometerIcon.getHeight() == geometry.thermometer[3]);
+        }
         // Draw both moving markers and fallbacks with the real Garmin API.
         provider.refresh();
         provider.data.city = "A LONG CITY NAME";

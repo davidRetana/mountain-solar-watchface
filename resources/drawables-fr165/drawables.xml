@@ -1,0 +1,5 @@
+<drawables>
+    <!-- Match WatchLayout's icon dimensions at 390px. -->
+    <bitmap id="LocationIcon" filename="../drawables/location_icon.png" scaleX="14" scaleY="21" dithering="none"/>
+    <bitmap id="ThermometerIcon" filename="../drawables/thermometer_icon.png" scaleX="20" scaleY="26" dithering="none"/>
+</drawables>
