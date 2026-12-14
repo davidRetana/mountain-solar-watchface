@@ -20,8 +20,7 @@ class MountainWatchView extends WatchUi.WatchFace {
     function initialize() {
         WatchFace.initialize();
         provider = new DataProvider();
-        // Load once; preserve native pixels at 260px and scale only these glyphs
-        // on other sizes, using destination rectangles cached in the layout.
+        // The Forerunner 165 profiles compile these icons at their display size.
         locationIcon = WatchUi.loadResource(Rez.Drawables.LocationIcon);
         thermometerIcon = WatchUi.loadResource(Rez.Drawables.ThermometerIcon);
         fonts = new WatchFonts();
@@ -140,10 +139,15 @@ class MountainWatchView extends WatchUi.WatchFace {
     }
 
     function drawIcon(dc, rectangle as Lang.Array<Lang.Number>, bitmap) {
-        if (rectangle[2] == bitmap.getWidth() && rectangle[3] == bitmap.getHeight()) {
+        var width = bitmap.getWidth();
+        var height = bitmap.getHeight();
+        if (rectangle[2] == width && rectangle[3] == height) {
             dc.drawBitmap(rectangle[0], rectangle[1], bitmap);
-        } else {
+        } else if (dc has :drawScaledBitmap) {
             dc.drawScaledBitmap(rectangle[0], rectangle[1], rectangle[2], rectangle[3], bitmap);
+        } else {
+            dc.drawBitmap(rectangle[0] + (rectangle[2] - width) / 2,
+                rectangle[1] + (rectangle[3] - height) / 2, bitmap);
         }
     }
 
